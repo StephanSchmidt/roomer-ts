@@ -26,8 +26,6 @@ export class BookingRepository {
       .all();
   }
 
-  // BUG: This only checks for exact start_time match, not actual time overlap.
-  // A proper check would use: start_time < endTime AND end_time > startTime
   hasConflict(podId: number, startTime: Date, endTime: Date): boolean {
     const result = this.db
       .select({ count: sql<number>`count(*)` })

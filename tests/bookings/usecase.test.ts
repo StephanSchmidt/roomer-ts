@@ -32,12 +32,6 @@ describe("BookingUsecase", () => {
     ).toThrow("time slot already booked");
   });
 
-  // Documents the known bug: HasConflict only checks exact start_time match,
-  // not actual time overlap. A booking at a different hour does not conflict
-  // even if the times would actually overlap (e.g., 10:30-11:30 vs 10:00-11:00).
-  // The real overlap bug is that HasConflict uses "start_time = ?" instead of
-  // "start_time < endTime AND end_time > startTime".
-
   it("should allow booking at different hour (no conflict)", () => {
     usecase.createBooking(1, "2025-01-15", 10, "Standup", "Alice");
 
